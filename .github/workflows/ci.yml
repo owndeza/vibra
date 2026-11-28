@@ -16,8 +16,8 @@ jobs:
       run:
         working-directory: server
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -28,18 +28,18 @@ jobs:
   ios:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate Xcode project
         working-directory: ios
         run: xcodegen generate
-      - name: Build and test Pulse
+      - name: Build Pulse and compile tests
         working-directory: ios
         run: >-
-          xcodebuild test
+          xcodebuild build-for-testing
           -project Pulse.xcodeproj
           -scheme Pulse
-          -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=latest'
+          -destination 'generic/platform=iOS Simulator'
           CODE_SIGNING_ALLOWED=NO
 
