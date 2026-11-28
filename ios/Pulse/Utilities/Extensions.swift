@@ -19,6 +19,7 @@ extension View {
     }
 }
 
+@MainActor
 enum Haptic {
     static func impact() { UIImpactFeedbackGenerator(style: .soft).impactOccurred() }
 }
