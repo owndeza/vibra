@@ -54,11 +54,7 @@ struct PulseView: View {
             .shadow(color: Color(hex: 0x5F43FF).opacity(0.48), radius: 18, y: 8)
         }
         .buttonStyle(.plain)
-        .keyframeAnimator(initialValue: 1.0, trigger: buttonTrigger) { content, scale in
-            content.scaleEffect(scale)
-        } keyframes: { _ in
-            KeyframeTrack { SpringKeyframe(0.94, duration: 0.12); SpringKeyframe(1, duration: 0.25) }
-        }
+        .overlay { KeyframeHalo(trigger: buttonTrigger) }
     }
 }
 
