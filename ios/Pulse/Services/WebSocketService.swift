@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 enum ConnectionStatus: Equatable {
     case disconnected, connecting, connected, reconnecting, failed(String)
