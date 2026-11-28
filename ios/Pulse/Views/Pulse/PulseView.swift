@@ -32,9 +32,28 @@ struct PulseView: View {
 
     private var controls: some View {
         VStack(spacing: 20) {
-            SignalSlider(title: "Intensity", valueText: "\(Int(model.simulation.intensity))%", value: Binding(get: { model.simulation.intensity }, set: model.setIntensity), range: 0...100, step: 1, accent: accent)
+            SignalSlider(
+                title: "Intensity",
+                valueText: "\(Int(model.simulation.intensity))%",
+                value: Binding(
+                    get: { model.simulation.intensity },
+                    set: { newValue in model.setIntensity(newValue) }
+                ),
+                range: 0...100,
+                step: 1,
+                accent: accent
+            )
             Divider().overlay(.white.opacity(0.08))
-            SignalSlider(title: "Frequency", valueText: String(format: "%.1f Hz", model.simulation.frequency), value: Binding(get: { model.simulation.frequency }, set: model.setFrequency), range: 0.2...5, accent: Color(hex: 0x48E5FF))
+            SignalSlider(
+                title: "Frequency",
+                valueText: String(format: "%.1f Hz", model.simulation.frequency),
+                value: Binding(
+                    get: { model.simulation.frequency },
+                    set: { newValue in model.setFrequency(newValue) }
+                ),
+                range: 0.2...5,
+                accent: Color(hex: 0x48E5FF)
+            )
         }.padding(20).glassPanel()
     }
 
