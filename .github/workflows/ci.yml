@@ -24,6 +24,15 @@ jobs:
           cache-dependency-path: server/package-lock.json
       - run: npm ci
       - run: npm test
+      - name: Package server
+        run: zip -qry pulse-server.zip src package.json package-lock.json README.md
+      - name: Upload server artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pulse-server
+          path: server/pulse-server.zip
+          if-no-files-found: error
+          retention-days: 14
 
   ios:
     runs-on: macos-15
@@ -42,4 +51,31 @@ jobs:
           -scheme Pulse
           -destination 'generic/platform=iOS Simulator'
           CODE_SIGNING_ALLOWED=NO
+      - name: Archive unsigned iOS app
+        working-directory: ios
+        run: >-
+          xcodebuild archive
+          -project Pulse.xcodeproj
+          -scheme Pulse
+          -configuration Release
+          -destination 'generic/platform=iOS'
+          -archivePath build/Pulse.xcarchive
+          SKIP_INSTALL=NO
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+      - name: Package unsigned IPA
+        working-directory: ios
+        run: |
+          test -d build/Pulse.xcarchive/Products/Applications/Pulse.app
+          mkdir -p build/Payload
+          cp -R build/Pulse.xcarchive/Products/Applications/Pulse.app build/Payload/
+          cd build
+          /usr/bin/zip -qry Pulse-unsigned.ipa Payload
+      - name: Upload iOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pulse-iOS-unsigned
+          path: ios/build/Pulse-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
 
