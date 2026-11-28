@@ -54,16 +54,13 @@ struct PulseView: View {
             .shadow(color: Color(hex: 0x5F43FF).opacity(0.48), radius: 18, y: 8)
         }
         .buttonStyle(.plain)
-        .keyframeAnimator(initialValue: ButtonAnimationValues(), trigger: buttonTrigger) { content, value in
-            content.scaleEffect(value.scale).rotationEffect(.degrees(value.rotation))
+        .keyframeAnimator(initialValue: 1.0, trigger: buttonTrigger) { content, scale in
+            content.scaleEffect(scale)
         } keyframes: { _ in
-            KeyframeTrack(\.scale) { SpringKeyframe(0.94, duration: 0.12); SpringKeyframe(1, duration: 0.25) }
-            KeyframeTrack(\.rotation) { LinearKeyframe(-1, duration: 0.08); SpringKeyframe(0, duration: 0.2) }
+            KeyframeTrack { SpringKeyframe(0.94, duration: 0.12); SpringKeyframe(1, duration: 0.25) }
         }
     }
 }
-
-private struct ButtonAnimationValues { var scale = 1.0; var rotation = 0.0 }
 
 private struct SessionTimer: View {
     let startedAt: Date?
